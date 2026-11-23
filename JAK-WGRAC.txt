@@ -1,0 +1,65 @@
+JAK WGRAĆ NOWĄ STRONĘ NA GITHUB (krok po kroku)
+================================================
+
+0. KOPIA STAREJ STRONY (na wszelki wypadek)
+   - Wejdź na github.com i zaloguj się.
+   - Otwórz repozytorium "cncharbut.github.io".
+   - Kliknij zielony przycisk "Code" -> "Download ZIP". Zachowaj ten plik.
+
+1. ROZPAKUJ PACZKĘ
+   - Kliknij prawym na "strona-cncharbut.zip" -> "Wyodrębnij wszystkie".
+
+2. WGRAJ PLIKI
+   - W repozytorium kliknij "Add file" -> "Upload files".
+   - Otwórz rozpakowany folder i zaznacz WSZYSTKO w środku (Ctrl+A):
+     index.html, style.css, skrypt.js, ustawienia.js, polityka-prywatnosci.html,
+     robots.txt, sitemap.xml oraz foldery "czcionki" i "zdjecia".
+   - Przeciągnij to na stronę GitHuba (w szare pole).
+   - Na dole kliknij zielony przycisk "Commit changes".
+   - NIE usuwaj folderu "assets" – są w nim Twoje obecne zdjęcia.
+   - Jeśli wcześniej wgrałeś poprzednią wersję, usuń z GitHuba niepotrzebne pliki:
+     drewno-jasne.jpg, drewno-ciemne.jpg, zdjecia/maszyna.jpg
+     oraz w folderze "czcionki": bitter.woff, fira-regular.woff,
+     fira-medium.woff, fira-semibold.woff, OFL-Bitter.txt, OFL-FiraSans.txt.
+     (Plik usuwasz tak: klikasz go na GitHubie -> ikona "..." w prawym górnym
+     rogu -> "Delete file" -> "Commit changes".)
+
+3. SPRAWDŹ
+   - Odczekaj 1–3 minuty i otwórz https://cncharbut.github.io
+   - Jeśli widzisz starą stronę, naciśnij Ctrl+F5.
+
+DODAWANIE NOWYCH ZDJĘĆ
+----------------------
+a) Zmniejsz zdjęcie (strona będzie szybsza):
+   otwórz je w aplikacji "Zdjęcia" w Windows -> "..." -> "Zmień rozmiar obrazu"
+   -> szerokość ok. 1600 px.
+b) Nazwij plik bez spacji i polskich liter, np. sosrab-2.jpg
+c) Na GitHubie otwórz folder "zdjecia" -> "Add file" -> "Upload files"
+   -> przeciągnij zdjęcie -> "Commit changes".
+d) Otwórz plik "ustawienia.js" -> kliknij ikonę ołówka (Edit) ->
+   dopisz linijkę pod "NOWE ZDJĘCIA", np.:
+   { plik: "zdjecia/sosrab-2.jpg", opis: "Sosrąb z rozetą", kategoria: "Sosręby i słupy" },
+   -> "Commit changes".
+
+ZDJĘCIA W SEKCJI „PROJEKT ZE ZDJĘCIA”
+-------------------------------------
+Wgraj szkic i gotowy projekt do folderu "zdjecia" (np. szkic.jpg i projekt.jpg),
+a potem w ustawienia.js zmień linijki:
+   projektSzkic:  "zdjecia/szkic.jpg",
+   projektGotowy: "zdjecia/projekt.jpg",
+
+ADRES
+-----
+W ustawienia.js zmień "adres" (to widać na stronie) i "adresMapy"
+(to, co wpisujesz w Mapach Google, najlepiej z miejscowością i kodem).
+
+LINKI DO MEDIÓW SPOŁECZNOŚCIOWYCH
+---------------------------------
+Facebook, TikTok, Pinterest i WhatsApp są już wpisane. Instagram albo YouTube dodasz tak samo.
+W pliku ustawienia.js wklej adres profilu w cudzysłów, np.:
+   instagram: "https://www.instagram.com/twojprofil/",
+
+POLITYKA PRYWATNOŚCI
+--------------------
+W pliku polityka-prywatnosci.html wpisz swoje imię i nazwisko oraz NIP
+w miejsce [IMIĘ I NAZWISKO] i [NIP].
