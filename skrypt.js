@@ -51,6 +51,10 @@
   var gotowy = document.getElementById("projekt-gotowy");
   if (szkic) { if (ust.projektSzkic) szkic.src = ust.projektSzkic; else szkic.dispatchEvent(new Event("error")); }
   if (gotowy) { if (ust.projektGotowy) gotowy.src = ust.projektGotowy; else gotowy.dispatchEvent(new Event("error")); }
+  var porownanie = document.querySelector(".porownanie");
+  if (porownanie) {
+    ["contextmenu", "dragstart"].forEach(function (ev) { porownanie.addEventListener(ev, function (e) { e.preventDefault(); }); });
+  }
 
   /* ---------- Ikony ---------- */
   var ikony = {
@@ -65,39 +69,56 @@
   /* ---------- Galeria ---------- */
   var galeria = document.getElementById("galeria");
   var filtry = document.getElementById("filtry");
+  var wiecejBtn = document.getElementById("galeria-pokaz");
+  var NA_START = 12;                       // ile zdjęć widać od razu w „Wszystkie”
   var widoczne = zdjecia.slice();
+  var kolejnosc = (typeof KATEGORIE !== "undefined" && KATEGORIE) || [];
+  var kategorie = kolejnosc.slice();
+  zdjecia.forEach(function (z) {
+    if (z.kategoria && kategorie.indexOf(z.kategoria) === -1) kategorie.push(z.kategoria);
+  });
 
-  function rysujGalerie(kat) {
-    widoczne = kat ? zdjecia.filter(function (z) { return z.kategoria === kat; }) : zdjecia.slice();
+  function przemieszaj() {                  // „Wszystkie”: po jednym zdjęciu z każdej kategorii na zmianę
+    var grupy = kategorie.map(function (k) { return zdjecia.filter(function (z) { return z.kategoria === k; }); });
+    var bez = zdjecia.filter(function (z) { return !z.kategoria; });
+    var wynik = [], i = 0, dalej = true;
+    while (dalej) {
+      dalej = false;
+      grupy.forEach(function (g) { if (g[i]) { wynik.push(g[i]); dalej = true; } });
+      i++;
+    }
+    return wynik.concat(bez);
+  }
+
+  function rysujGalerie(kat, wszystkie) {
+    widoczne = kat ? zdjecia.filter(function (z) { return z.kategoria === kat; }) : przemieszaj();
+    var ile = (!kat && !wszystkie) ? Math.min(NA_START, widoczne.length) : widoczne.length;
     galeria.innerHTML = "";
-    widoczne.forEach(function (z, i) {
+    widoczne.slice(0, ile).forEach(function (z, i) {
       var li = document.createElement("li");
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "galeria__element";
-      btn.setAttribute("aria-label", "Powiększ: " + (z.opis || "zdjęcie"));
+      btn.setAttribute("aria-label", "Powiększ zdjęcie " + (i + 1));
       var img = document.createElement("img");
       img.loading = "lazy";
       img.decoding = "async";
-      img.alt = z.opis || "";
+      img.alt = (z.kategoria ? z.kategoria + " – " : "") + "realizacja CNC Harbut";
+      if (z.w && z.h) { img.width = z.w; img.height = z.h; }
       obsluzBrak(img, z.plik.split("/").pop());
       img.src = z.plik;
       btn.appendChild(img);
       btn.addEventListener("click", function () { otworzPodglad(i); });
-      var opis = document.createElement("p");
-      opis.className = "galeria__opis";
-      opis.textContent = z.opis || "";
       li.appendChild(btn);
-      li.appendChild(opis);
       galeria.appendChild(li);
     });
+    if (wiecejBtn) {
+      wiecejBtn.hidden = ile >= widoczne.length;
+      wiecejBtn.textContent = "Pokaż wszystkie zdjęcia (" + widoczne.length + ")";
+    }
   }
 
   if (galeria) {
-    var kategorie = [];
-    zdjecia.forEach(function (z) {
-      if (z.kategoria && kategorie.indexOf(z.kategoria) === -1) kategorie.push(z.kategoria);
-    });
     if (kategorie.length > 1) {
       [""].concat(kategorie).forEach(function (k) {
         var b = document.createElement("button");
@@ -112,6 +133,7 @@
         filtry.appendChild(b);
       });
     }
+    if (wiecejBtn) wiecejBtn.addEventListener("click", function () { rysujGalerie("", true); });
     rysujGalerie("");
 
     var fb = ust.social && ust.social.facebook;
@@ -120,8 +142,8 @@
     var wiecej = document.getElementById("galeria-wiecej");
     if (fb && wiecej) {
       var pin = ust.social.pinterest;
-      wiecej.innerHTML = 'Więcej prac i nowości pokazuję na <a class="ramka ramka--fb" href="' + fb + '" target="_blank" rel="noopener">' + ikony.facebook + 'Facebooku</a>' +
-        (pin ? ' i <a class="ramka ramka--pin" href="' + pin + '" target="_blank" rel="noopener">' + ikony.pinterest + 'Pintereście</a>' : '') + '.';
+      wiecej.innerHTML = 'Więcej realizacji i nowości: <a class="ramka ramka--fb" href="' + fb + '" target="_blank" rel="noopener">' + ikony.facebook + 'Facebook</a>' +
+        (pin ? ' <a class="ramka ramka--pin" href="' + pin + '" target="_blank" rel="noopener">' + ikony.pinterest + 'Pinterest</a>' : '');
     }
   }
 
@@ -135,9 +157,9 @@
     if (!widoczne.length) return;
     aktualne = (i + widoczne.length) % widoczne.length;
     var z = widoczne[aktualne];
-    pImg.src = z.plik;
-    pImg.alt = z.opis || "";
-    pOpis.textContent = z.opis || "";
+    pImg.src = z.duze || z.plik;
+    pImg.alt = (z.kategoria ? z.kategoria + " – " : "") + "realizacja CNC Harbut";
+    pOpis.textContent = (aktualne + 1) + " / " + widoczne.length;
   }
   function otworzPodglad(i) {
     pokaz(i);
@@ -156,6 +178,18 @@
 
   /* ---------- Media społecznościowe ---------- */
   var nazwy = { facebook: "Facebook", tiktok: "TikTok", pinterest: "Pinterest", whatsapp: "WhatsApp", instagram: "Instagram", youtube: "YouTube" };
+  var naglowekSoc = document.getElementById("social-naglowek");
+  if (naglowekSoc && ust.social) {
+    Object.keys(nazwy).forEach(function (k) {
+      var url = ust.social[k];
+      if (!url) return;
+      var a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.className = "ikona ikona--" + k; a.setAttribute("aria-label", nazwy[k]); a.title = nazwy[k];
+      a.innerHTML = ikony[k];
+      naglowekSoc.appendChild(a);
+    });
+  }
   ["social-kontakt", "social-stopka"].forEach(function (id) {
     var ul = document.getElementById(id);
     if (!ul || !ust.social) return;
@@ -191,8 +225,8 @@
     if (d + 2 > dlTrasy) b = { x: a.x + (a.x - trasa.getPointAtLength(d - 2).x), y: a.y + (a.y - trasa.getPointAtLength(d - 2).y) };
     var kat = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
     auto.setAttribute("transform", "translate(" + a.x.toFixed(1) + " " + a.y.toFixed(1) + ") rotate(" + kat.toFixed(1) + ")");
-    auto.style.opacity = p > 0.985 ? 0 : 1;
-    mapaSvg.classList.toggle("na-miejscu", p > 0.985);
+    auto.style.opacity = p > 0.995 ? 0 : 1;
+    mapaSvg.classList.toggle("na-miejscu", p > 0.995);
   }
   var dx = svg ? +svg.dataset.dx : 0, dy = svg ? +svg.dataset.dy : 0;
   var narzedzie = svg ? +svg.dataset.narzedzie : 0, przejazd = svg ? +svg.dataset.przejazd : 0;
@@ -219,7 +253,9 @@
     }
     if (mapaSvg) {
       var rm = mapaSvg.getBoundingClientRect();
-      celMapa = Math.min(1, Math.max(0, (vh * 0.95 - rm.top) / (vh * 0.5 + rm.height * 0.5)));
+      // 0 gdy mapa wchodzi od dołu ekranu, 1 gdy cała mapa jest już widoczna
+      celMapa = Math.min(1, Math.max(0, (vh - rm.top) / (rm.height + vh * 0.12)));
+      if (window.scrollY + vh >= document.documentElement.scrollHeight - 4) celMapa = 1;   // koniec strony = dojazd
     }
     var max = document.documentElement.scrollHeight - vh;
     celStrona = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
@@ -228,7 +264,7 @@
     teraz += (cel - teraz) * 0.12;
     terazStrona += (celStrona - terazStrona) * 0.2;
     terazMapa += (celMapa - terazMapa) * 0.1;
-    if (Math.abs(celMapa - terazMapa) < 0.001) terazMapa = celMapa;
+    if (Math.abs(celMapa - terazMapa) < 0.004) terazMapa = celMapa;
     ustawMapa(terazMapa);
     ustawMaszyne(teraz);
     ustawProwadnice(terazStrona);

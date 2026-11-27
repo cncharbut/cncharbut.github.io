@@ -37,8 +37,9 @@ b) Nazwij plik bez spacji i polskich liter, np. sosrab-2.jpg
 c) Na GitHubie otwórz folder "zdjecia" -> "Add file" -> "Upload files"
    -> przeciągnij zdjęcie -> "Commit changes".
 d) Otwórz plik "ustawienia.js" -> kliknij ikonę ołówka (Edit) ->
-   dopisz linijkę pod "NOWE ZDJĘCIA", np.:
-   { plik: "zdjecia/sosrab-2.jpg", opis: "Sosrąb z rozetą", kategoria: "Sosręby i słupy" },
+   dopisz linijkę na górze listy ZDJECIA, np.:
+   { plik: "zdjecia/drzwi-nowe.jpg", kategoria: "Meble/Drzwi" },
+   Kategorie: "Oświetlenie/Lustra", "Dekoracje", "Meble/Drzwi", "Budynki/Wnętrza"
    -> "Commit changes".
 
 ZDJĘCIA W SEKCJI „PROJEKT ZE ZDJĘCIA”

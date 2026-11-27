@@ -17,8 +17,8 @@ const USTAWIENIA = {
 
   /* Sekcja „Projekt ze zdjęcia”: szkic i gotowy projekt.
      Wgraj oba pliki do folderu "zdjecia" i wpisz ich nazwy. */
-  projektSzkic:  "assets/images/d13064edd739ac667eabca7ba1999f72-600x600.png",
-  projektGotowy: "assets/images/owl-512x512.jpg",
+  projektSzkic:  "zdjecia/szkic.webp",
+  projektGotowy: "zdjecia/projekt.webp",
 
   /* Linki do mediów społecznościowych.
      Wklej pełny adres profilu. Puste "" = ikona się nie pokaże. */
@@ -35,30 +35,54 @@ const USTAWIENIA = {
 /* =========================================================
    GALERIA „REALIZACJE”
    ---------------------------------------------------------
-   Każde zdjęcie to jedna linijka:
-     { plik: "zdjecia/nazwa.jpg", opis: "Co to jest", kategoria: "Rzeźby 3D" },
+   Zakładki galerii (w tej kolejności):                         */
+const KATEGORIE = ["Oświetlenie/Lustra", "Dekoracje", "Meble/Drzwi", "Budynki/Wnętrza"];
 
-   Kategorie (wpisz dokładnie tak samo, z wielkimi literami):
-     "Rzeźby 3D"
-     "Sosręby i słupy"
-     "Oświetlenie"
-     "Dekoracje"
-     "Meble i płyty"
-   Możesz też wpisać nową kategorię – przycisk pojawi się sam.
-
-   Kolejność na stronie = kolejność na tej liście.
-   Nazwy plików bez spacji i polskich liter, np. rzezba-orzel.jpg
+/* Każde zdjęcie to jedna linijka. Żeby dodać nowe zdjęcie:
+   1. wgraj plik do folderu "zdjecia" (np. zdjecia/nowe-drzwi.jpg)
+   2. dopisz linijkę na górze listy, np.:
+      { plik: "zdjecia/nowe-drzwi.jpg", kategoria: "Meble/Drzwi" },
+   Kategorię wpisz dokładnie tak jak wyżej w KATEGORIE.
+   Nazwy plików bez spacji i polskich liter.
+   (Linijki z „duze”, „w”, „h” to wersje przygotowane automatycznie –
+    przy nowych zdjęciach nie trzeba ich dopisywać.)
    ========================================================= */
 
 const ZDJECIA = [
-  /* --- NOWE ZDJĘCIA: dopisuj tutaj, np.:
-  { plik: "zdjecia/fronty-1.jpg", opis: "Frezowane fronty z MDF", kategoria: "Meble i płyty" },
-  --- */
-
-  { plik: "assets/images/img-20230426-170136-edit-24724725116539-1680x3648.jpg", opis: "Rzeźbiony sosrąb z dziewięciornikiem", kategoria: "Sosręby i słupy" },
-  { plik: "assets/images/img-20230301-145325-edit-22474700044487-2736x3648.jpg", opis: "Matka Boska rzeźbiona w 3D", kategoria: "Rzeźby 3D" },
-  { plik: "assets/images/img-20230301-112521-01-edit-24878824162870-720x1280.jpg", opis: "Głowa niedźwiedzia rzeźbiona w 3D", kategoria: "Rzeźby 3D" },
-  { plik: "assets/images/img-20230425-180206-2736x3648.jpg", opis: "Słupy wycinane do podświetlenia", kategoria: "Oświetlenie" },
-  { plik: "assets/images/img-20230224-163613-edit-22557290155412-3648x2736.jpg", opis: "Lampa sufitowa z podświetleniem", kategoria: "Oświetlenie" },
-  { plik: "assets/images/img-20230405-162612-edit-24822106599337-3648x2736.jpg", opis: "Gacuś ze SpongeBoba, malowany na czarno", kategoria: "Dekoracje" },
+  { plik: "zdjecia/galeria/oswietlenie-01-m.webp", duze: "zdjecia/galeria/oswietlenie-01.webp", kategoria: "Oświetlenie/Lustra", w: 640, h: 480 },
+  { plik: "zdjecia/galeria/oswietlenie-02-m.webp", duze: "zdjecia/galeria/oswietlenie-02.webp", kategoria: "Oświetlenie/Lustra", w: 480, h: 640 },
+  { plik: "zdjecia/galeria/oswietlenie-03-m.webp", duze: "zdjecia/galeria/oswietlenie-03.webp", kategoria: "Oświetlenie/Lustra", w: 480, h: 640 },
+  { plik: "zdjecia/galeria/oswietlenie-04-m.webp", duze: "zdjecia/galeria/oswietlenie-04.webp", kategoria: "Oświetlenie/Lustra", w: 640, h: 478 },
+  { plik: "zdjecia/galeria/oswietlenie-05-m.webp", duze: "zdjecia/galeria/oswietlenie-05.webp", kategoria: "Oświetlenie/Lustra", w: 478, h: 640 },
+  { plik: "zdjecia/galeria/oswietlenie-06-m.webp", duze: "zdjecia/galeria/oswietlenie-06.webp", kategoria: "Oświetlenie/Lustra", w: 640, h: 478 },
+  { plik: "zdjecia/galeria/oswietlenie-07-m.webp", duze: "zdjecia/galeria/oswietlenie-07.webp", kategoria: "Oświetlenie/Lustra", w: 640, h: 480 },
+  { plik: "zdjecia/galeria/dekoracje-01-m.webp", duze: "zdjecia/galeria/dekoracje-01.webp", kategoria: "Dekoracje", w: 640, h: 480 },
+  { plik: "zdjecia/galeria/dekoracje-02-m.webp", duze: "zdjecia/galeria/dekoracje-02.webp", kategoria: "Dekoracje", w: 478, h: 640 },
+  { plik: "zdjecia/galeria/dekoracje-03-m.webp", duze: "zdjecia/galeria/dekoracje-03.webp", kategoria: "Dekoracje", w: 640, h: 478 },
+  { plik: "zdjecia/galeria/dekoracje-04-m.webp", duze: "zdjecia/galeria/dekoracje-04.webp", kategoria: "Dekoracje", w: 478, h: 640 },
+  { plik: "zdjecia/galeria/dekoracje-05-m.webp", duze: "zdjecia/galeria/dekoracje-05.webp", kategoria: "Dekoracje", w: 480, h: 640 },
+  { plik: "zdjecia/galeria/dekoracje-06-m.webp", duze: "zdjecia/galeria/dekoracje-06.webp", kategoria: "Dekoracje", w: 480, h: 640 },
+  { plik: "zdjecia/galeria/dekoracje-07-m.webp", duze: "zdjecia/galeria/dekoracje-07.webp", kategoria: "Dekoracje", w: 480, h: 640 },
+  { plik: "zdjecia/galeria/dekoracje-08-m.webp", duze: "zdjecia/galeria/dekoracje-08.webp", kategoria: "Dekoracje", w: 480, h: 640 },
+  { plik: "zdjecia/galeria/dekoracje-09-m.webp", duze: "zdjecia/galeria/dekoracje-09.webp", kategoria: "Dekoracje", w: 467, h: 640 },
+  { plik: "zdjecia/galeria/meble-01-m.webp", duze: "zdjecia/galeria/meble-01.webp", kategoria: "Meble/Drzwi", w: 480, h: 640 },
+  { plik: "zdjecia/galeria/meble-02-m.webp", duze: "zdjecia/galeria/meble-02.webp", kategoria: "Meble/Drzwi", w: 478, h: 640 },
+  { plik: "zdjecia/galeria/meble-03-m.webp", duze: "zdjecia/galeria/meble-03.webp", kategoria: "Meble/Drzwi", w: 640, h: 478 },
+  { plik: "zdjecia/galeria/meble-04-m.webp", duze: "zdjecia/galeria/meble-04.webp", kategoria: "Meble/Drzwi", w: 640, h: 478 },
+  { plik: "zdjecia/galeria/meble-05-m.webp", duze: "zdjecia/galeria/meble-05.webp", kategoria: "Meble/Drzwi", w: 299, h: 640 },
+  { plik: "zdjecia/galeria/meble-06-m.webp", duze: "zdjecia/galeria/meble-06.webp", kategoria: "Meble/Drzwi", w: 360, h: 640 },
+  { plik: "zdjecia/galeria/meble-07-m.webp", duze: "zdjecia/galeria/meble-07.webp", kategoria: "Meble/Drzwi", w: 640, h: 480 },
+  { plik: "zdjecia/galeria/meble-08-m.webp", duze: "zdjecia/galeria/meble-08.webp", kategoria: "Meble/Drzwi", w: 640, h: 480 },
+  { plik: "zdjecia/galeria/budynki-01-m.webp", duze: "zdjecia/galeria/budynki-01.webp", kategoria: "Budynki/Wnętrza", w: 480, h: 640 },
+  { plik: "zdjecia/galeria/budynki-02-m.webp", duze: "zdjecia/galeria/budynki-02.webp", kategoria: "Budynki/Wnętrza", w: 478, h: 640 },
+  { plik: "zdjecia/galeria/budynki-03-m.webp", duze: "zdjecia/galeria/budynki-03.webp", kategoria: "Budynki/Wnętrza", w: 478, h: 640 },
+  { plik: "zdjecia/galeria/budynki-04-m.webp", duze: "zdjecia/galeria/budynki-04.webp", kategoria: "Budynki/Wnętrza", w: 478, h: 640 },
+  { plik: "zdjecia/galeria/budynki-05-m.webp", duze: "zdjecia/galeria/budynki-05.webp", kategoria: "Budynki/Wnętrza", w: 640, h: 478 },
+  { plik: "zdjecia/galeria/budynki-06-m.webp", duze: "zdjecia/galeria/budynki-06.webp", kategoria: "Budynki/Wnętrza", w: 640, h: 478 },
+  { plik: "zdjecia/galeria/budynki-07-m.webp", duze: "zdjecia/galeria/budynki-07.webp", kategoria: "Budynki/Wnętrza", w: 478, h: 640 },
+  { plik: "zdjecia/galeria/budynki-08-m.webp", duze: "zdjecia/galeria/budynki-08.webp", kategoria: "Budynki/Wnętrza", w: 640, h: 398 },
+  { plik: "zdjecia/galeria/budynki-09-m.webp", duze: "zdjecia/galeria/budynki-09.webp", kategoria: "Budynki/Wnętrza", w: 480, h: 640 },
+  { plik: "zdjecia/galeria/budynki-10-m.webp", duze: "zdjecia/galeria/budynki-10.webp", kategoria: "Budynki/Wnętrza", w: 478, h: 640 },
+  { plik: "zdjecia/galeria/budynki-11-m.webp", duze: "zdjecia/galeria/budynki-11.webp", kategoria: "Budynki/Wnętrza", w: 640, h: 480 },
+  { plik: "zdjecia/galeria/budynki-12-m.webp", duze: "zdjecia/galeria/budynki-12.webp", kategoria: "Budynki/Wnętrza", w: 640, h: 480 },
 ];
